@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hypers Notes And Bosses Potions</title>
+    <style>
+        :root {
+            --bg: #000000;
+            --gold: #FFD700;
+            --pink: #FF69B4;
+            --cyan: #00FFFF;
+            --gamma: #2ecc71;
+            --beta: #3498db;
+            --alpha: #e74c3c;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Roboto, sans-serif; 
+            background-color: var(--bg); 
+            color: #ffffff; 
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container { 
+            width: 100%;
+            max-width: 800px; 
+            background: #0a0a0a; 
+            padding: 30px; 
+            border-radius: 20px; 
+            border: 2px solid var(--gold); 
+            box-shadow: 0 0 20px var(--cyan), 0 0 10px var(--pink);
+        }
+
+        h1 { 
+            text-align: center; 
+            color: var(--gold); 
+            text-transform: uppercase; 
+            letter-spacing: 4px; 
+            margin-bottom: 5px;
+            text-shadow: 2px 2px var(--pink);
+        }
+
+        .subtitle { 
+            text-align: center; 
+            font-size: 0.8em; 
+            color: var(--cyan); 
+            margin-bottom: 30px; 
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .tabs { display: flex; gap: 10px; margin-bottom: 25px; }
+        .tab { 
+            flex: 1; 
+            padding: 15px; 
+            cursor: pointer; 
+            background: #1a1a1a; 
+            border: 1px solid var(--cyan); 
+            color: var(--cyan); 
+            border-radius: 10px; 
+            transition: 0.3s; 
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .tab.active { 
+            background: var(--pink); 
+            color: #000; 
+            border-color: var(--pink);
+            box-shadow: 0 0 15px var(--pink);
+        }
+
+        .input-group { margin-bottom: 20px; }
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: bold; 
+            color: var(--gold); 
+            font-size: 0.9em; 
+            text-transform: uppercase;
+        }
+        
+        input, select { 
+            width: 100%; 
+            padding: 12px; 
+            background: #111; 
+            border: 1px solid var(--pink); 
+            color: #fff; 
+            border-radius: 8px; 
+            box-sizing: border-box; 
+            font-size: 1em;
+            outline: none;
+        }
+
+        input:focus { border-color: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+
+        /* Dynamic Difficulty Colors */
+        #bossDiff option[value="Gamma"] { color: var(--gamma); font-weight: bold; }
+        #bossDiff option[value="Beta"] { color: var(--beta); font-weight: bold; }
+        #bossDiff option[value="Alpha"] { color: var(--alpha); font-weight: bold; }
+        #bossDiff option[value="All"] { color: var(--gold); font-weight: bold; }
+
+        button.generate { 
+            width: 100%; 
+            padding: 18px; 
+            background: transparent; 
+            color: var(--gold); 
+            border: 2px solid var(--gold); 
+            border-radius: 10px; 
+            font-size: 1.3em; 
+            font-weight: bold; 
+            cursor: pointer; 
+            margin-top: 10px; 
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        button.generate:hover { 
+            background: var(--gold); 
+            color: #000;
+            box-shadow: 0 0 20px var(--gold);
+        }
+
+        .output-box { 
+            margin-top: 30px; 
+            background: #000; 
+            padding: 25px; 
+            border-radius: 10px; 
+            border: 1px dashed var(--cyan); 
+            position: relative; 
+        }
+        pre { 
+            white-space: pre-wrap; 
+            word-break: break-all; 
+            margin: 0; 
+            color: var(--cyan); 
+            font-family: 'Courier New', monospace; 
+            font-size: 1.1em; 
+        }
+        .copy-btn { 
+            position: absolute; 
+            right: 10px; 
+            top: -15px; 
+            background: var(--pink); 
+            color: #000; 
+            border: none; 
+            padding: 8px 15px; 
+            cursor: pointer; 
+            border-radius: 5px; 
+            font-size: 0.8em; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="Shop Tool">
+    <h1>Hypers Notes And Bosses Potions</h1>
+    <div class="subtitle">Official ARKLegendsPVE Tool</div>
+
+    <div class="input-group">
+        <label>Player Implant Number</label>
+        <input type="text" id="playerId" placeholder="Enter Implant ID (e.g. 577700965)">
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" id="tab-notes" onclick="switchTab('notes')">Explorer Notes</button>
+        <button class="tab" id="tab-boss" onclick="switchTab('boss')">Boss Potions</button>
+    </div>
+
+    <div id="notesSection">
+        <div class="input-group">
+            <label>Note Unlock Tier</label>
+            <select id="noteType">
+                <option value="300/PrimalItemConsumable_NoteGiver_300">Notes 1 - 300</option>
+                <option value="600/PrimalItemConsumable_NoteGiver_600">Notes 301 - 600</option>
+                <option value="900/PrimalItemConsumable_NoteGiver_900">Notes 601 - 900</option>
+                <option value="1200/PrimalItemConsumable_NoteGiver_1200">Notes 901 - 1200</option>
+                <option value="1500/PrimalItemConsumable_NoteGiver_1500">Notes 1201 - 1500</option>
+                <option value="All/PrimalItemConsumable_NoteGiver">FULL UNLOCK (All Notes)</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label>Quantity</label>
+            <input type="number" id="noteQty" value="10">
+        </div>
+    </div>
+
+    <div id="bossSection" style="display:none;">
+        <div class="input-group">
+            <label>Select Boss</label>
+            <select id="bossName">
+                <option value="Other/PrimalItemConsumable_BossGiver_Complete">Complete All Bosses</option>
+                <option value="Dragon/PrimalItemConsumable_BossGiver_Dragon">Dragon</option>
+                <option value="Gen1/PrimalItemConsumable_BossGiver_Gen1">Genesis 1</option>
+                <option value="Gen2/PrimalItemConsumable_BossGiver_Gen2">Genesis 2</option>
+                <option value="Gorilla/PrimalItemConsumable_BossGiver_Gorilla">Gorilla</option>
+                <option value="KingTitan/PrimalItemConsumable_BossGiver_KingTitan">King Titan</option>
+                <option value="Manticore/PrimalItemConsumable_BossGiver_Manticore">Manticore</option>
+                <option value="Overseer/PrimalItemConsumable_BossGiver_Overseer">Overseer</option>
+                <option value="RockWell/PrimalItemConsumable_BossGiver_Rockwell">Rockwell</option>
+                <option value="Spider/PrimalItemConsumable_BossGiver_Spider">Spider (Broodmother)</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label>Difficulty Tier</label>
+            <select id="bossDiff" onchange="applyDifficultyColor(this)">
+                <option value="All" style="color:var(--gold)">All Tiers</option>
+                <option value="Gamma" style="color:var(--gamma)">Gamma (Green)</option>
+                <option value="Beta" style="color:var(--beta)">Beta (Blue)</option>
+                <option value="Alpha" style="color:var(--alpha)">Alpha (Red)</option>
+            </select>
+        </div>
+    </div>
+
+    <button class="generate" onclick="generateCode()">Generate Potion Code</button>
+
+    <div class="output-box" id="outputContainer" style="display:none;">
+        <button class="copy-btn" onclick="copyCode()">COPY</button>
+        <pre id="outputText"></pre>
+    </div>
+</div>
+
+<script>
+    let currentMode = 'notes';
+
+    function switchTab(mode) {
+        currentMode = mode;
+        document.getElementById('tab-notes').classList.toggle('active', mode === 'notes');
+        document.getElementById('tab-boss').classList.toggle('active', mode === 'boss');
+        document.getElementById('notesSection').style.display = mode === 'notes' ? 'block' : 'none';
+        document.getElementById('bossSection').style.display = mode === 'boss' ? 'block' : 'none';
+        document.getElementById('outputContainer').style.display = 'none';
+    }
+
+    function applyDifficultyColor(select) {
+        const val = select.value;
+        const colors = { 'Gamma': '#2ecc71', 'Beta': '#3498db', 'Alpha': '#e74c3c', 'All': '#FFD700' };
+        select.style.borderColor = colors[val] || 'var(--pink)';
+        select.style.boxShadow = `0 0 10px ${colors[val]}`;
+    }
+
+    function generateCode() {
+        const pId = document.getElementById('playerId').value.trim();
+        if (!pId) { alert("Please enter a Player Implant Number."); return; }
+
+        let command = "";
+        if (currentMode === 'notes') {
+            const path = document.getElementById('noteType').value;
+            const qty = document.getElementById('noteQty').value || 1;
+            const bp = `/HypersExplorerNoteUnlocker/${path}.${path.split('/').pop()}`;
+            command = `GiveItemToPlayer ${pId} ${bp} ${qty} 0 0 false`;
+        } else {
+            const boss = document.getElementById('bossName').value;
+            const diff = document.getElementById('bossDiff').value;
+            const itemName = `${boss.split('/').pop()}_${diff}`;
+            const bp = `/HypersExplorerNoteUnlocker/Bosses/${boss.split('/')[0]}/${itemName}.${itemName}`;
+            command = `GiveItemToPlayer ${pId} ${bp} 1 0 0 false`;
+        }
+
+        document.getElementById('outputText').innerText = command;
+        document.getElementById('outputContainer').style.display = 'block';
+    }
+
+    function copyCode() {
+        const text = document.getElementById('outputText').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const btn = document.querySelector('.copy-btn');
+            btn.innerText = "COPIED!";
+            btn.style.background = "var(--cyan)";
+            setTimeout(() => { 
+                btn.innerText = "COPY"; 
+                btn.style.background = "var(--pink)";
+            }, 2000);
+        });
+    }
+</script>
+
+</body>
+</html>
